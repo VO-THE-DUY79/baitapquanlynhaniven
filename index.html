@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>DỰ ÁN QUẢN LÝ NHÂN VIÊN</title>
+        <!-- tailwind css cdn -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body>
+        <main class="container mx-auto mt-5">
+            <h1 class="text-center text-3xl">DỰ ÁN QUẢN LÝ SINH VIÊN</h1>
+
+            <!-- form -->
+            <form action="" class="mt-5" onsubmit="handleSubmit(event)">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-3 relative">
+                        <label for="taikhoan">tài khoản</label>
+                        <input type="text" class="border p-2" name="taikhoan" />
+                        <p
+                            class="text-red-500 text-sm absolute -bottom-5"
+                            id="taiKhoanError"
+                        ></p>
+                    </div>
+                    <div class="flex flex-col gap-3 relative">
+                        <label for="fullname">Họ tên</label>
+                        <input type="text" class="border p-2" name="hoten" />
+                        <p
+                            class="text-red-500 text-sm absolute -bottom-5"
+                            id="fullNameError"
+                        ></p>
+                    </div>
+                    <div class="flex flex-col gap-3 relative">
+                        <label for="email">email</label>
+                        <input type="text" class="border p-2" name="email" />
+                        <p
+                            class="text-red-500 text-sm absolute -bottom-5"
+                            id="emailError"
+                        ></p>
+                    </div>
+                    <div class="flex flex-col gap-3 relative">
+                        <label for="matkhau">mật khẩu</label>
+                        <input
+                            type="password"
+                            class="border p-2"
+                            name="matkhau"
+                        />
+                        <p
+                            class="text-red-500 text-sm absolute -bottom-5"
+                            id="matKhauError"
+                        ></p>
+                    </div>
+                    <div class="flex flex-col gap-3 relative">
+                        <label for="ngaylam">ngày làm </label>
+                        <input type="text" class="border p-2" name="ngaylam" />
+                        <p
+                            class="text-red-500 text-sm absolute -bottom-5"
+                            id="ngayLamError"
+                        ></p>
+                    </div>
+                    <div class="flex flex-col gap-3 relative">
+                        <label for="luongcoban">lương cơ bản</label>
+                        <input
+                            type="text"
+                            class="border p-2"
+                            name="luongcoban"
+                        />
+                        <p
+                            class="text-red-500 text-sm absolute -bottom-5"
+                            id="luongcobanError"
+                        ></p>
+                    </div>
+                    <div class="flex flex-col gap-3 relative">
+                        <label for="chucvu">chức vụ</label>
+                        <select id="" class="border p-2" name="chucvu">
+                            <option value="giám đốc">giám đốc</option>
+                            <option value="trưởng phòng">trưởng phòng</option>
+                            <option value="nhân viên">nhân viên</option>
+                        </select>
+                        <p
+                            class="text-red-500 text-sm absolute -bottom-5"
+                            id="chucvuError"
+                        ></p>
+                    </div>
+                    <div class="flex flex-col gap-3 relative">
+                        <label for="giolam">giờ làm</label>
+                        <input type="text" class="border p-2" name="giolam" />
+                        <p
+                            class="text-red-500 text-sm absolute -bottom-5"
+                            id="giolamError"
+                        ></p>
+                    </div>
+                </div>
+                <button
+                    id="btnSubmit"
+                    class="bg-blue-500 text-white px-3 py-1 rounded-lg mt-5"
+                >
+                    thêm
+                </button>
+            </form>
+
+            <!-- table -->
+            <div class="relative overflow-x-auto mt-5">
+                <table
+                    class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400"
+                >
+                    <thead
+                        class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"
+                    >
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Tài khoản</th>
+                            <th scope="col" class="px-6 py-3">họ tên</th>
+                            <th scope="col" class="px-6 py-3">email</th>
+                            <th scope="col" class="px-6 py-3">mật khẩu</th>
+                            <th scope="col" class="px-6 py-3">ngày làm</th>
+                            <th scope="col" class="px-6 py-3">lương cơ bản</th>
+                            <th scope="col" class="px-6 py-3">chức vụ</th>
+                            <th scope="col" class="px-6 py-3">giờ làm</th>
+                            <th scope="col" class="px-6 py-3">tổng lương</th>
+                            <th scope="col" class="px-6 py-3">xếp loại</th>
+                            <th scope="col" class="px-6 py-3"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+
+            <h2 class="text-2xl text-center mt-20">
+                TÌM KIẾM THEO XẾP LOẠI NHÂN VIÊN
+            </h2>
+            <label for="timkiem" class="text-2xl font-bold">tìm kiếm</label>
+            <div class="p-4">
+                <select name="" id="">
+                    <option value=""></option>
+                    <option value="xuất sắc">xuất sắc</option>
+                    <option value="giỏi">giỏi</option>
+                    <option value="khá">khá</option>
+                </select>
+            </div>
+            <button class="bg-blue-500 text-white px-3 py-1 rounded-lg mt-5">
+                TÌM
+            </button>
+
+            <!-- table hiển thị tìm kiếm theo xếp loại nhân viên  -->
+            <div class="relative overflow-x-auto mt-5">
+                <table
+                    class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400"
+                >
+                    <thead
+                        class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"
+                    >
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Tài khoản</th>
+                            <th scope="col" class="px-6 py-3">họ tên</th>
+                            <th scope="col" class="px-6 py-3">email</th>
+                            <th scope="col" class="px-6 py-3">mật khẩu</th>
+                            <th scope="col" class="px-6 py-3">ngày làm</th>
+                            <th scope="col" class="px-6 py-3">lương cơ bản</th>
+                            <th scope="col" class="px-6 py-3">chức vụ</th>
+                            <th scope="col" class="px-6 py-3">giờ làm</th>
+                            <th scope="col" class="px-6 py-3">tổng lương</th>
+                            <th scope="col" class="px-6 py-3">xếp loại</th>
+                            <th scope="col" class="px-6 py-3"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody2"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- JS -->
+        <script type="module" src="./main.js"></script>
+    </body>
+</html>
